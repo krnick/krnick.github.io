@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>GIL, the magic lock inside the CPython — JunWei Song</title>
+<meta name="author" content="JunWei Song">
+<meta name="description" content="GIL, the magic lock inside the CPython 
+ What makes Python different from other languages, the GIL( Global Interpreter Lock ) must be the cherry on top of the cake. 
+ Simply put,">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GIL, the magic lock inside the CPython">
+<meta property="og:description" content="GIL, the magic lock inside the CPython 
+ What makes Python different from other languages, the GIL( Global Interpreter Lock ) must be the cherry on top of the cake. 
+ Simply put,">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231a5fb4'/><text x='50' y='68' font-size='50' font-weight='600' font-family='sans-serif' fill='white' text-anchor='middle'>JS</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="sidebar" aria-label="Posts">
+<a class="home" href="../index.html">&larr; JunWei Song</a>
+<a class="all" href="index.html">all posts</a>
+<ul>
+<li class="year">2023</li>
+<li><a href="Unicode-ASCII-and-why-UTF-8.html">Unicode, ASCII, and why UTF-8</a></li>
+<li><a href="Debug-Golang-with-VSCode.html">Debug Golang with VSCode</a></li>
+<li class="year">2022</li>
+<li><a href="Using-SSH-to-connect-with-Github.html">Using SSH to connect with Github</a></li>
+<li><a href="Cheat-sheet-for-poetry.html">Cheat sheet for poetry</a></li>
+<li><a href="Mining-malware-analysis.html">Mining malware analysis</a></li>
+<li><a href="androguard-code-tracing.html">androguard code tracing</a></li>
+<li><a href="PyCharm-Debug.html">PyCharm Debug</a></li>
+<li><a href="Frida-tips.html">Frida tips</a></li>
+<li><a href="Github-Bot.html">Github Bot</a></li>
+<li class="year">2021</li>
+<li><a href="GIL.html" class="current" aria-current="page">GIL, the magic lock inside the CPython</a></li>
+<li><a href="Android-APP-Bundle.html">Android APP Bundle</a></li>
+<li><a href="How-to-draft-a-new-release-on-PyPi-with-Github-Action.html">How to draft a new release on PyPi with Github Action</a></li>
+<li><a href="Roaming-Mantis-with-Quark-Engine.html">Android Malware Analysis - Roaming Mantis</a></li>
+<li><a href="CPython-zipfile-Code-Tracing.html">CVE-2019-9674 Zip bomb vulnerability in CPython Lib/zipfile.py</a></li>
+<li><a href="Debian-Packaging.html">Debian Packaging</a></li>
+<li class="year">2020</li>
+<li><a href="pipenv.html">Pipenv usage</a></li>
+</ul>
+  </nav>
+
+  <article>
+    <header>
+      <h1>GIL, the magic lock inside the CPython</h1>
+      <p class="meta">2021-11-24 · Python · #cpython #gil #concurrency</p>
+    </header>
+
+<h1 id="GIL-the-magic-lock-inside-the-CPython">GIL, the magic lock inside the CPython</h1>
+<p>What makes Python different from other languages, the GIL(<strong>Global Interpreter Lock</strong>) must be the cherry on top of the cake.</p>
+<p>Simply put, the GIL is a lock inside the CPython interpreter to prevent the reference counting of an object from becoming a race condition at the bytecode level.</p>
+<p>The reference counting would look like this:</p>
+<pre><code class="language-python">import sys
+a = [1,2]
+b = a
+
+print(sys.getrefcount(a)) # 3</code></pre>
+<p>Since Python garbage collection uses reference counting to check unused objects at runtime, each object in the runtime will use a number count to check whether it is used by other objects. If not, then CPython will delete the object to free the memory to avoid memory leaks.</p>
+<h2 id="Disadvantages">Disadvantages</h2>
+<p>The purpose of using the GIL is to deal with the issue of reference counting. However, due to this lock, there are some disadvantages related to it. For example:</p>
+<ol><li>Threads in Python become useless, especially when dealing with CPU-bound tasks. Moreover, it slows down even lower than a single thread.</li><li>When using multi-threads or multi-process, even if there is a GIL, the locking mechanism is still needed.</li></ol>
+<h2 id="Comparison-of-single-process-multi-thread-multi-process-and-process-pool">Comparison of single-process, multi-thread, multi-process, and process pool.</h2>
+<p>If we conduct a simple test to write our program using the above four methods to compare the speed, then we can see the result by order will like below:</p>
+<p>Multi-process-pool &gt; Multi-process &gt; Single process &gt; Multi-thread</p>
+<p>The reason why multithreading is the last one is because of the GIL, even if there are many threads, tasks in Python can still only run on a single thread. In addition, context switching will also slow down the program and cause more waste of resources.</p>
+<h2 id="Solution">Solution</h2>
+<p>There are many ways to overcome this obstacle. Here are some solutions to bypass the GIL:</p>
+<ol><li>Use another interpreter to execute Python, such as PyPy, Jython.</li><li>Use multi-processes with pools to perform CPU-bound tasks.</li><li>Use C extensions to write the key block that you really care about.</li></ol>
+<p>So now, let’s deep dive into the third solution since the first two are easy to figure out.</p>
+<h2 id="C-extensions">C extensions</h2>
+<p>If we want to write the C extension, we can use the <code>ctypes</code> module to load our c program dynamically. For example, if we want to call a function <code>say_hello</code> look like below:</p>
+<pre><code class="language-c">#include&lt;stdio.h&gt;
+
+void say_hello() {
+
+  printf("This is a function call from C Language\n");
+
+}</code></pre>
+<p>Then we use the below command to compile it to shared library</p>
+<pre><code class="language-bash">gcc share_method.c -shared -o share_method.so</code></pre>
+<p>Then we can use the <code>ctypes</code> module in Python to invoke the method from the C program in the Python program.</p>
+<pre><code class="language-python">from ctypes import cdll
+
+if __name__ == '__main__':
+    lib = cdll.LoadLibrary("share_method.so")
+
+    lib.say_hello()</code></pre>
+<p>The output of this program is below:</p>
+<blockquote><p>This is a function call from C Language</p></blockquote>
+<p>If we want to do CPU-bound analysis, we can modify our C code to the below:</p>
+<pre><code class="language-c">void loop() {
+//   create a dead loop here
+    printf("This is a function call from infinite loop \n");
+  while (1) {
+    ;
+  }
+}</code></pre>
+<p>It will be similar to CPU-bound calculations.</p>
+<p>Then we can use Python Thread to call this method via <code>ctypes</code></p>
+<pre><code class="language-python">from ctypes import cdll
+from threading import Thread
+
+if __name__ == '__main__':
+    lib = cdll.LoadLibrary("share_method.so")
+
+    t = Thread(target=lib.loop)
+
+    t.start()</code></pre>
+<p>Finally, we can see two of our CPUs got high usage with the <code>top</code> command.</p>
+<h2 id="Conclusion">Conclusion</h2>
+<p>GIL seems to be an inevitable problem when dealing with multi-threaded programming, but it is still useful in IO-bound tasks such as web crawlers and file operations, etc. So it depends on the situation you have to solve.</p>
+<p>The conclusion is below:</p>
+<ol><li>If you want to deal with IO-bound tasks, then use the multi-thread with pool.</li><li>If you want to deal with CPU-bound tasks, then use the multi-process with pool.</li><li>Or you can also use some techniques above to bypass the GIL.</li></ol>
+
+    <footer>
+      <span><a href="index.html">&larr; all posts</a></span>
+      <span>&copy; 2021 JunWei Song</span>
+    </footer>
+  </article>
+
+</div>
+</body>
+</html>

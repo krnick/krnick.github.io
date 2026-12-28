@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{titletag}}</title>
+<meta name="author" content="{{author}}">
+<meta name="description" content="{{description}}">
+<meta property="og:type" content="{{ogtype}}">
+<meta property="og:title" content="{{ogtitle}}">
+<meta property="og:description" content="{{description}}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231a5fb4'/><text x='50' y='68' font-size='50' font-weight='600' font-family='sans-serif' fill='white' text-anchor='middle'>JS</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="sidebar" aria-label="Posts">
+{{sidebar}}
+  </nav>
+
+  <article>
+    <header>
+      <h1>{{heading}}</h1>
+      <p class="meta">{{meta}}</p>
+    </header>
+
+{{content}}
+
+    <footer>
+      <span>{{navleft}}</span>
+      <span>{{navright}}</span>
+    </footer>
+  </article>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Android Malware Analysis - Roaming Mantis — JunWei Song</title>
+<meta name="author" content="JunWei Song">
+<meta name="description" content="Analyze Roaming Mantis with Quark-Engine 
+   
+ Introduction 
+ Roaming Mantis is a notorious malware that was first discovered in 2018 and aims at the Asian region. In the past two">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Android Malware Analysis - Roaming Mantis">
+<meta property="og:description" content="Analyze Roaming Mantis with Quark-Engine 
+   
+ Introduction 
+ Roaming Mantis is a notorious malware that was first discovered in 2018 and aims at the Asian region. In the past two">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231a5fb4'/><text x='50' y='68' font-size='50' font-weight='600' font-family='sans-serif' fill='white' text-anchor='middle'>JS</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="sidebar" aria-label="Posts">
+<a class="home" href="../index.html">&larr; JunWei Song</a>
+<a class="all" href="index.html">all posts</a>
+<ul>
+<li class="year">2023</li>
+<li><a href="Unicode-ASCII-and-why-UTF-8.html">Unicode, ASCII, and why UTF-8</a></li>
+<li><a href="Debug-Golang-with-VSCode.html">Debug Golang with VSCode</a></li>
+<li class="year">2022</li>
+<li><a href="Using-SSH-to-connect-with-Github.html">Using SSH to connect with Github</a></li>
+<li><a href="Cheat-sheet-for-poetry.html">Cheat sheet for poetry</a></li>
+<li><a href="Mining-malware-analysis.html">Mining malware analysis</a></li>
+<li><a href="androguard-code-tracing.html">androguard code tracing</a></li>
+<li><a href="PyCharm-Debug.html">PyCharm Debug</a></li>
+<li><a href="Frida-tips.html">Frida tips</a></li>
+<li><a href="Github-Bot.html">Github Bot</a></li>
+<li class="year">2021</li>
+<li><a href="GIL.html">GIL, the magic lock inside the CPython</a></li>
+<li><a href="Android-APP-Bundle.html">Android APP Bundle</a></li>
+<li><a href="How-to-draft-a-new-release-on-PyPi-with-Github-Action.html">How to draft a new release on PyPi with Github Action</a></li>
+<li><a href="Roaming-Mantis-with-Quark-Engine.html" class="current" aria-current="page">Android Malware Analysis - Roaming Mantis</a></li>
+<li><a href="CPython-zipfile-Code-Tracing.html">CVE-2019-9674 Zip bomb vulnerability in CPython Lib/zipfile.py</a></li>
+<li><a href="Debian-Packaging.html">Debian Packaging</a></li>
+<li class="year">2020</li>
+<li><a href="pipenv.html">Pipenv usage</a></li>
+</ul>
+  </nav>
+
+  <article>
+    <header>
+      <h1>Android Malware Analysis - Roaming Mantis</h1>
+      <p class="meta">2021-09-30 · Malware Analysis · #android #quark-engine #apk</p>
+    </header>
+
+<h1 id="Analyze-Roaming-Mantis-with-Quark-Engine">Analyze Roaming Mantis with Quark-Engine</h1>
+<p><img src="https://i.imgur.com/HSJF3nj.png" alt="" loading="lazy"></p>
+<h1 id="Introduction">Introduction</h1>
+<p>Roaming Mantis is a notorious malware that was first discovered in 2018 and aims at the Asian region. In the past two years, it has evolved and spread around the world. This malware intends to steal personal sensitive data (e.g. account information, SMS messages, and voice calls). Also, the malware bypassed the two-factor authentication by monitoring SMS messages.</p>
+<p>According to the report from Kaspersky Lab, the main distribution of this malware is using DNS hijacking through a compromised router. As long as the user connects to the router, their DNS lookup will be redirected to the malicious URL. After the user connects to the malicious website, they will be prompted to download the Google update application, which turns out to be the Android malware.</p>
+<p>In this report, we focus on the APK downloaded by victims who were redirected to the malicious URL. We aim at showing how malware analysts can use Quark Engine to quickly understand what this malware does to the victim.</p>
+<p>This malware contains a DEX file encoded by the base64 algorithm. Therefore, we will first demonstrate how we can use sets of detection rules to quickly find where to decode the base64 algorithm and where to load the DEX file in the malware.</p>
+<p>After decrypting the DEX file. We then further investigate malicious activities in the DEX file with sets of our detection rules. Also, we prove that obfuscation techniques are useless due to the magic design of Quark Engine.</p>
+<p>All in all, we show that by using Quark and detection rule sets, malware analysis can be so much fun.</p>
+<h1 id="Investigating-the-Android-APK">Investigating the Android APK</h1>
+<h2 id="Summary-Report-for-the-APK">Summary Report for the APK</h2>
+<p><img src="https://i.imgur.com/Ycu9DTH.png" alt="" loading="lazy"></p>
+<p>In this report, our engine found 10 potential malicious activities with detection rules accordingly. As for the confidence, scores, and weight, please take a look at our talk at DEFCON Blue Team Village videos on YouTube. We explain everything there.</p>
+<div class="video-container"><iframe src="https://www.youtube.com/embed/XK-yqHPnsvc" title="DEFCON Blue Team Village talk" frameborder="0" loading="lazy" allowfullscreen></iframe></div>
+<p>The scoring system will only take effect if we have enough detection rules. Before we accumulate enough rules, we set the scores and weights all the same. Therefore, the risk levels and total scores are for reference only.</p>
+<p>After generating the summary report, we then use an automatic technique to classify these 10 potential malicious activities.</p>
+<h2 id="Exploring-Malicious-Activities">Exploring Malicious Activities</h2>
+<h3 id="Rule-Classification-onCreate">Rule Classification: onCreate</h3>
+<p><img src="https://i.imgur.com/8Q1Ajf7.png" alt="" loading="lazy"></p>
+<p>The picture above shows that 5 suspicious activities were found under the function onCreate.</p>
+<p>This picture can help malware analysts to understand the malware in an easy way.</p>
+<p>As shown above, we found five behaviors in function onCreate. Despite that rules are not listed in the right order, we can still piece them together and tell a story.</p>
+<p>With the descriptions in the table, we can simply and quickly guess that this function decodes and load the suspicious payload.</p>
+<p>After validating through reading the smali-like source codes, our guess is right!</p>
+<p>And the right order of the behaviors is:</p>
+<ol><li>Get the absolute path of the file and store it in a string.</li><li>Open a file from the given absolute path of the file.</li><li>Read a file from the assets directory.</li><li>Write file after Base64 decoding.</li><li>Load additional DEX files dynamically.</li></ol>
+<h3 id="Rule-Classification-a">Rule Classification: a</h3>
+<p><img src="https://i.imgur.com/cB0ke4D.png" alt="" loading="lazy"></p>
+<p>As shown above, it is obvious that function a is about to do method reflection, MAGIC!</p>
+<h3 id="Rule-Classification-run">Rule Classification: run</h3>
+<p><img src="https://i.imgur.com/oJVy5b3.png" alt="" loading="lazy"></p>
+<p>Anther method reflection detected!! MAGIC!</p>
+<h1 id="Decrypting-the-DEX-file">Decrypting the DEX file</h1>
+<p>As mentioned above, we know that the Roaming Mantis reads a file from the assets directory and uses Base64 to decode it. For further investigation, we find the file of the DEX payload.</p>
+<p><img src="https://i.imgur.com/8isbtIy.png" alt="" loading="lazy"></p>
+<p>After unzipping the “assets/db” file, we then use the Base64 to decode it and rename it Roaming_Mantis.dex.</p>
+<p><img src="https://i.imgur.com/jsyEBYd.png" alt="" loading="lazy"></p>
+<p>Now we have the DEX payload!.</p>
+<hr>
+<h2 id="Summary-Report-of-the-DEX-file">Summary Report of the DEX file</h2>
+<p>Now, let’s do the summary report again for the DEX payload, we found 37 suspicious activities.</p>
+<p><img src="https://i.imgur.com/CrY5STX.png" alt="" loading="lazy"></p>
+<p>We simply summarize these suspicious behaviors into twelve categories.</p>
+<ol><li>Connect to the remote server</li><li>Start a web server</li><li>Monitor/Delete/Send SMS/MMS</li><li>Access network information</li><li>Access phone information</li><li>Access personal information</li><li>Record audio/video</li><li>Load external class</li><li>Access currently running applications and installed packages</li><li>Make a phone call</li><li>Open a web page</li><li>Install other APKs from the file</li></ol>
+<p>Next, we will introduce some interesting and highly suspicious activities to you based on the above categories.</p>
+<h2 id="1-Connect-to-the-remote-server">1. Connect to the remote server</h2>
+<h3 id="Rule-Classification-a-b-a">Rule Classification: a/b;a</h3>
+<p><img src="https://i.imgur.com/H2w1mJw.png" alt="" loading="lazy"></p>
+<p>C2 connections are common in malware. This is a clue for further C2 investigation.</p>
+<h2 id="2-Start-a-web-server">2. Start a web server</h2>
+<h3 id="Rule-Classification-b-g-run">Rule Classification: b/g;run</h3>
+<p><img src="https://i.imgur.com/4Wk6bYC.png" alt="" loading="lazy"></p>
+<p>Our investigation proves that the malware starts a web server and tricks users into filling credentials like username, password, etc.</p>
+<h2 id="3-Monitor-Delete-Send-SMS-MMS">3. Monitor/Delete/Send SMS/MMS</h2>
+<h3 id="Rule-Classification-com-n-b">Rule Classification: com/n;b</h3>
+<p><img src="https://i.imgur.com/ZDz9lKw.png" alt="" loading="lazy"></p>
+<h3 id="Rule-Classification-com-Loader-s-onReceive">Rule Classification: com/Loader$s;onReceive</h3>
+<p><img src="https://i.imgur.com/HdtYquG.png" alt="" loading="lazy"></p>
+<h3 id="Rule-Classification-com-Loader-start">Rule Classification: com/Loader;start</h3>
+<p><img src="https://i.imgur.com/bbiqb9e.png" alt="" loading="lazy"></p>
+<p>Our investigation proves that these operations concerning SMS might launch activities like:</p>
+<ol><li>Steal verification code for the two-factor authentication.</li><li>Steal verification code during online purchasing.</li></ol>
+<h2 id="4-Access-phone-information">4. Access phone information</h2>
+<h3 id="Rule-Classification-a-a-a">Rule Classification: a/a;a</h3>
+<p><img src="https://i.imgur.com/4q30DC6.png" alt="" loading="lazy"></p>
+<h3 id="Rule-Classification-com-Loader-ag-1-a">Rule Classification: com/Loader$ag$1;a</h3>
+<p><img src="https://i.imgur.com/qE24Cjr.png" alt="" loading="lazy"></p>
+<p>Our investigation proves that these operations concerning “access phone information” might launch activities like:</p>
+<ol><li>Query the IMEI number to targeting the Asian region.</li><li>Check the SIM card status just make sure the victim’s phone works.</li></ol>
+<h2 id="5-Record-audio-video">5. Record audio/video</h2>
+<h3 id="Rule-Classification-com-j-a">Rule Classification: com/j;a</h3>
+<p><img src="https://i.imgur.com/7RCWH27.png" alt="" loading="lazy"></p>
+<p>Thrilling! This malware records your audio/video!</p>
+<h1 id="Conclusion">Conclusion</h1>
+<p>This report shows how malware analysts can use the quark engine to quickly guess behaviors of malware and to quickly validate their guess through call graphs and the classification table.</p>
+<p>In this report, we show that Quark Engine bypassed the obfuscation techniques used in Roaming Mantis. Also, this time we provide some useful rule sets for the detection. E.g. detecting payload decryption, dex loader, method reflection, SMS operation, potential c2 connection etc. And all these rules are generated by using our auto-generate tools.</p>
+<p>We’re proud of our work and we love to play around with it.</p>
+<p>So, if you want to take a sip of the quark engine. Please visit our GitHub repository:</p>
+<ul><li><a href="https://bit.ly/2ISYG2s">https://bit.ly/2ISYG2s</a></li></ul>
+<p>And the rules used in this report.</p>
+<ul><li><a href="https://bit.ly/3jAOkAv">https://bit.ly/3jAOkAv</a></li></ul>
+<p>You can generate rules by yourself if you can’t wait for our next rule release!</p>
+<ul><li><a href="https://bit.ly/2IJNxkE">https://bit.ly/2IJNxkE</a></li></ul>
+
+    <footer>
+      <span><a href="index.html">&larr; all posts</a></span>
+      <span>&copy; 2021 JunWei Song</span>
+    </footer>
+  </article>
+
+</div>
+</body>
+</html>

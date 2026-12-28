@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>About — JunWei Song</title>
+<meta name="author" content="JunWei Song">
+<meta name="description" content="Experience, open-source work, published research, security disclosures and talks by JunWei Song, senior malware research analyst.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="About — JunWei Song">
+<meta property="og:description" content="Experience, open-source work, published research, security disclosures and talks by JunWei Song, senior malware research analyst.">
+<meta property="og:url" content="https://krnick.github.io/about.html">
+<link rel="canonical" href="https://krnick.github.io/about.html">
+<link rel="alternate" hreflang="en" href="https://krnick.github.io/about.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://krnick.github.io/zh/about.html">
+<link rel="alternate" hreflang="x-default" href="https://krnick.github.io/about.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231a5fb4'/><text x='50' y='68' font-size='50' font-weight='600' font-family='sans-serif' fill='white' text-anchor='middle'>JS</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+<main>
+
+  <header>
+    <nav class="top" aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="about.html" aria-current="page">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="post/index.html">Blog</a>
+      <a class="lang" href="zh/about.html" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+    </nav>
+
+    <h1>About</h1>
+  </header>
+
+  <div class="intro">
+  <p>JunWei is a senior malware research analyst at Recorded Future Triage Sandbox,
+  interested in the field of reverse engineering, malware analysis, threat
+  intelligence, and developing tools to aid malware analysis. He has been very
+  involved in the security community, previously leading Quark-Engine and
+  mentoring GSoC under the Honeynet Project.</p>
+
+  <p>Outside of work, he volunteers for the PyCon TW community, has been a
+  member of the Review Board since 2020, and served as the PyCon APAC 2022
+  Program Chair. He is passionate about contributing to the community and
+  helping to organize the PyCon Taiwan program committee.</p>
+
+  <p>He also enjoys sharing his security and malware research through talks. He
+  has presented at various security conferences, such as Black Hat Asia, DEF CON
+  BTV, Virus Bulletin, HITB, and ROOTCON.</p>
+  </div>
+
+  <h2>Experience</h2>
+
+  <div class="job">
+    <span class="what">Senior Malware Research Analyst</span>
+    <span class="when">Jul 2025 – Present</span>
+  </div>
+  <p class="where"><a href="https://www.recordedfuture.com/">Recorded Future</a>
+  — <a href="https://tria.ge">Triage Sandbox</a> · Amsterdam, Netherlands · Remote</p>
+  <ul class="bullets">
+    <li>Research and analyze the latest malware families and variants.</li>
+    <li>Develop and implement advanced malware signatures and extractors to
+    enhance threat detection.</li>
+    <li>Regularly publish research findings, providing deep insights to the
+    cybersecurity community.</li>
+    <li>Collaborate with cross-functional teams to improve the threat
+    intelligence platform and support clients in mitigating malware threats.</li>
+  </ul>
+
+  <div class="job">
+    <span class="what">Malware Research Analyst</span>
+    <span class="when">Jul 2023 – Jul 2025</span>
+  </div>
+  <p class="where"><a href="https://www.recordedfuture.com/">Recorded Future</a>
+  — <a href="https://tria.ge">Triage Sandbox</a></p>
+
+  <div class="job">
+    <span class="what">Malware Research Analyst</span>
+    <span class="when">Jun 2022 – Jun 2023</span>
+  </div>
+  <p class="where">Hatching International B.V. · Amsterdam, Netherlands</p>
+  <ul class="bullets">
+    <li>Researched and analyzed the latest malware families and their variants.</li>
+    <li>Wrote malware signatures and extractors.</li>
+  </ul>
+
+  <div class="job">
+    <span class="what">Security Engineer</span>
+    <span class="when">Oct 2018 – Mar 2022</span>
+  </div>
+  <p class="where">Telecom Technology Center (電信技術中心)</p>
+  <ul class="bullets">
+    <li>Focused on Android malware analysis and automated detection design.</li>
+    <li>Used open-source tooling — <a href="https://github.com/skylot/jadx">jadx</a>,
+    <a href="https://rada.re/n/">radare2</a>,
+    <a href="https://ghidra-sre.org/">Ghidra</a>,
+    <a href="https://frida.re/">Frida</a> and
+    <a href="https://github.com/quark-engine/quark-engine">Quark-Engine</a> — to
+    investigate internal and external Android applications.</li>
+    <li>Published research at conferences including Black Hat, DEF CON, HITB,
+    ROOTCON and PyCon.</li>
+    <li>Designed and developed the open-source project Quark-Engine, which was
+    accepted by several top security conferences and integrated into many
+    well-known open-source projects.</li>
+  </ul>
+
+  <h2>Open Source</h2>
+
+  <ul class="items">
+    <li>
+      <a class="name" href="https://github.com/quark-engine/quark-engine">Quark-Engine</a>
+      <span class="tag">Creator / co-founder</span>
+      <p class="desc">Android malware scoring and analysis framework; packaged in
+      the official <a href="http://pkg.kali.org/pkg/quark-engine">Kali Linux</a>
+      repositories (also package maintainer). Adopted by a wide range of
+      third-party reverse-engineering tooling, including
+      <a href="https://github.com/skylot/jadx">jadx</a>,
+      <a href="https://github.com/MobSF/Mobile-Security-Framework-MobSF">MobSF</a>
+      and <a href="https://github.com/APKLab/APKLab">APKLab</a> for VS Code.</p>
+    </li>
+    <li>
+      <a class="name" href="https://github.com/krnick/c2hunt">c2hunt</a>
+      <span class="tag">Creator</span>
+      <p class="desc">Command-line tool to detect and extract C2 commands from
+      Android APK/DEX via custom Smali opcode analysis — the reference
+      implementation behind the Virus Bulletin 2025 paper.</p>
+    </li>
+    <li>
+      <a class="name" href="https://github.com/twbgc/sunzip">sunzip</a>
+      <span class="tag">Creator</span>
+    </li>
+    <li>
+      <a class="name" href="https://github.com/androguard/androguard">Androguard</a>
+      <span class="tag">Contributor &amp; PyPI maintainer</span>
+      <p class="desc">Core Android reverse-engineering toolkit.</p>
+    </li>
+    <li>
+      <a class="name" href="https://www.honeynet.org/gsoc/gsoc-2021/google-summer-of-code-2021-project-ideas/#quark">Google Summer of Code</a>
+      <span class="tag">Mentor, since 2021</span>
+      <p class="desc">Mentor for the Quark-Engine project under the Honeynet Project.</p>
+    </li>
+    <li>
+      <a class="name" href="https://github.com/python/cpython">CPython</a>
+      <span class="tag">Contributor</span>
+      <p class="desc">Also credited with CVE-2019-9674 — see disclosures below.</p>
+    </li>
+    <li>
+      <a class="name" href="https://github.com/rizinorg/rizin">Rizin</a>
+      <span class="tag">Contributor</span>
+      <p class="desc">UNIX-like reverse-engineering framework.</p>
+    </li>
+  </ul>
+
+  <h2>Published Research</h2>
+
+  <ul class="items">
+    <li>
+      <a class="name" href="https://www.virusbulletin.com/conference/vb2025/abstracts/hunting-potential-c2-commands-android-malware-smali-string-comparison-and-control-flow-analysis/">Hunting
+      Potential C2 Commands in Android Malware via Smali String Comparison and
+      Control Flow Analysis</a>
+      <span class="tag">Virus Bulletin 2025, Berlin</span>
+      <p class="desc">Proposed a novel <strong>static-analysis methodology</strong>
+      to automatically locate functions likely containing C2 commands, addressing
+      the limitations of dynamic analysis (encryption, obfuscation, dead C2
+      servers, anti-analysis). The method detects structured patterns — multiple
+      string comparisons in if-else/switch blocks and HashMap-based command
+      mappings — via Smali opcode frequency analysis (<code>const-string</code>,
+      <code>invoke-virtual</code>, <code>if-eqz</code>) and Android API calls,
+      remaining effective even against encrypted/obfuscated commands. Built the
+      tooling in Python + Androguard (released as
+      <a href="https://github.com/krnick/c2hunt">c2hunt</a>), validated across
+      Octo, Copybara, Cerberus, XLoader and other families, and used it to
+      identify a new version of the TgToxic banking trojan.</p>
+      <p class="refs">
+        <a href="https://www.virusbulletin.com/uploads/pdf/conference/vb2025/papers/Hunting-potential-C2-commands-in-Android-malware-via-Smali-string-comparison-and-control-flow-analysis.pdf">[paper]</a>
+        <a href="https://www.virusbulletin.com/uploads/pdf/conference/vb2025/slides/Slides-Hunting-potential-C2-commands-in-Android-malware-via-Smali-string-comparison-and-control-flow-analysis.pdf">[slides]</a>
+        <a href="https://www.youtube.com/watch?v=BVMEHN_D-Gg">[video]</a>
+      </p>
+    </li>
+  </ul>
+
+  <p class="desc subhead"><strong>Triage Insights</strong> —
+  sole author of Recorded Future / Hatching's technical malware-analysis series:</p>
+
+  <ul class="items">
+    <li>
+      <a class="name" href="https://hatching.io/blog/triage-insights-ep1/">Octo Android Banker</a>
+      <span class="tag">2023</span>
+      <p class="desc">Authored the inaugural post of the series; end-to-end
+      analysis of the Octo banking trojan, covering dynamic code loading (DCL)
+      evasion, C2 config extraction, and AES/RC4/MD5 traffic decryption.</p>
+    </li>
+    <li>
+      <a class="name" href="https://hatching.io/blog/triage-insights-ep2/">Detection Evasion in Android APK Headers</a>
+      <span class="tag">2024</span>
+      <p class="desc">Original byte-level research into anti-static-analysis
+      techniques abusing malformed APK/ZIP and AXML headers (compression method,
+      magic number, <code>stringCount</code>, attribute size, namespace end
+      node); manually reconstructed corrupted structures and shipped static
+      signatures to detect the technique.</p>
+    </li>
+    <li>
+      <a class="name" href="https://hatching.io/blog/triage-insights-ep3/">TgToxic v2</a>
+      <span class="tag">2024</span>
+      <p class="desc">First public analysis of the resurfaced TgToxic Android
+      banking trojan; reverse-engineered 94 C2 commands, WebSocket/AES/Base64 C2
+      protocol, C2 infrastructure, and 21 targeted locales, delivering detection
+      and config extraction.</p>
+    </li>
+    <li>
+      <a class="name" href="https://hatching.io/blog/triage-insights-ep4/">Octo2 Is Evolving with New Malformed APK Techniques</a>
+      <span class="tag">2026</span>
+      <p class="desc">Insights blog series exploring the latest evasion techniques of the Octo2 Android banker family.</p>
+    </li>
+    <li>
+      <a class="name" href="https://hatching.io/blog/triage-insights-ep6/">OrbitalVoyage: A Fake TikTok App Drops an Android RAT Behind a VPN Black Hole</a>
+      <span class="tag">2026</span>
+      <p class="desc">Insights blog series exploring the latest Android RAT dubbed OrbitalVoyage RAT.</p>
+    </li>
+  </ul>
+
+  <p class="desc subhead"><strong>Thesis</strong></p>
+
+  <ul class="items">
+    <li>
+      <a class="name" href="https://hdl.handle.net/11296/ssv43p">A Study of
+      Android Malware Detection Based on Permission and API Calls Pattern</a>
+      <span class="tag">M.S. thesis, 2020</span>
+      <p class="desc zh">以應用程序權限與介面呼叫模型偵測 Android 惡意程式之研究</p>
+      <p class="desc">Machine-learning classifiers (Decision Tree, GBM, XGBoost,
+      SVM, Naïve Bayes) over permission requests, API calls and API call
+      sequences; achieved 97.2% classification accuracy on AndroZoo samples.</p>
+    </li>
+  </ul>
+
+  <h2>Security Disclosures</h2>
+
+  <ul class="items">
+    <li>
+      <a class="name" href="https://nvd.nist.gov/vuln/detail/CVE-2019-9674">CVE-2019-9674</a>
+      <span class="tag">CPython</span>
+      <p class="desc">Discovered and responsibly disclosed a <strong>ZIP bomb
+      (nested-archive) denial-of-service vulnerability in CPython's
+      <code>Lib/zipfile.py</code></strong> (Python ≤ 3.7.2). Reported via the
+      Python bug tracker (<a href="https://bugs.python.org/issue36260">bpo-36260</a>
+      / <a href="https://bugs.python.org/issue36462">bpo-36462</a>), leading to an
+      official Python security documentation update.</p>
+    </li>
+  </ul>
+
+  <h2>Technical Book Reviews</h2>
+
+  <p class="desc">Served as technical reviewer (審校) for two reverse-engineering
+  / low-level programming books published by DrMaster Press (博碩文化), Taiwan —
+  under my Chinese name 宋駿瑋:</p>
+
+  <ul class="rows">
+    <li>
+      <span>《職業駭客的修練：機械碼與底層的把玩藝術》<span class="when"> 2016</span></span>
+      <span class="what">Machine code, disassembly, assembly, and Windows PE for reverse engineering</span>
+    </li>
+    <li>
+      <span>《職業駭客的告白 III 部曲 — C語言、組合語言與逆向工程的秘密》</span>
+      <span class="what">C, assembly, and reverse-engineering fundamentals</span>
+    </li>
+  </ul>
+
+  <h2>Talks</h2>
+
+  <p class="desc">Consolidated at <a href="https://github.com/krnick/talks">github.com/krnick/talks</a>.</p>
+
+  <h3 class="year">2025</h3>
+  <ul class="rows">
+    <li><span>Virus Bulletin 2025</span>
+      <span class="what">Hunting potential C2 commands in Android malware via Smali string comparison and control flow analysis <a class="ref" href="https://www.virusbulletin.com/conference/vb2025/abstracts/hunting-potential-c2-commands-android-malware-smali-string-comparison-and-control-flow-analysis/">[info]</a></span></li>
+    <li><span>PyCon TW 2025</span>
+      <span class="what">Practical Python Malware Analysis <a class="ref" href="https://tw.pycon.org/2025/zh-hant/conference/talk/332">[info]</a></span></li>
+  </ul>
+
+  <h3 class="year">2021</h3>
+  <ul class="rows">
+    <li><span>Black Hat Asia 2021 Arsenal</span>
+      <span class="what">Quark Engine: Storyteller of Android Malware <a class="ref" href="https://www.blackhat.com/asia-21/arsenal/schedule/index.html#quark-engine-storyteller-of-android-malware-22458">[info]</a></span></li>
+    <li><span>Oh My H@ck 2021</span>
+      <span class="what">invited <a class="ref" href="https://omhconf.pl/omh-international/lecture#id=65471">[info]</a></span></li>
+  </ul>
+
+  <h3 class="year">2020</h3>
+  <ul class="rows">
+    <li><span>HITB Armory Amsterdam 2020</span>
+      <span class="what">Quark Engine: An Obfuscation-Neglect Android Malware Scoring System <a class="ref" href="https://conference.hitb.org/hitbsecconf2020ams/hitb-armory/">[info]</a></span></li>
+    <li><span>EuroPython 2020</span>
+      <span class="what">So, You Want to Build an Anti-Virus Engine? <a class="ref" href="https://ep2020.europython.eu/talks/BDppVua-so-you-want-to-build-an-anti-virus-engine/">[info]</a><a class="ref" href="https://www.youtube.com/watch?v=OWeAumHkv7A&amp;ab_channel=EuroPythonConference">[video]</a></span></li>
+    <li><span>HITB Lockdown 002</span>
+      <span class="what">Quark Engine: An Obfuscation-Neglect Android Malware Scoring System <a class="ref" href="https://conference.hitb.org/hitb-lockdown002/sessions/quark-engine-an-obfuscation-neglect-android-malware-scoring-system/">[info]</a><a class="ref" href="https://www.youtube.com/watch?v=-XMTow9boyA&amp;ab_channel=HackInTheBoxSecurityConference">[video]</a></span></li>
+    <li><span>DEF CON 28 BTV</span>
+      <span class="what">Quark Engine: An Obfuscation-Neglect Android Malware Scoring System <a class="ref" href="https://www.youtube.com/watch?v=XK-yqHPnsvc&amp;ab_channel=DEFCONConference">[video]</a></span></li>
+    <li><span>PyCon TW 2020</span>
+      <span class="what">So, You Want to Build an Anti-Virus Engine? <a class="ref" href="https://www.youtube.com/watch?v=xvfWAvinUzc&amp;ab_channel=PyConTaiwan">[video]</a></span></li>
+    <li><span>ROOTCON 2020</span>
+      <span class="what">Quark Engine (invited) <a class="ref" href="https://www.youtube.com/watch?v=SOH4eqrv9_g&amp;ab_channel=ROOTCONHackingConference">[video]</a></span></li>
+    <li><span>PyCon India 2020</span>
+      <span class="what">So, You Want to Build an Anti-Virus Engine? <a class="ref" href="https://www.youtube.com/watch?v=v1OccNNfh3Q&amp;ab_channel=PythonIndiaPythonIndia">[video]</a></span></li>
+    <li><span>GrayHat 2020</span>
+      <span class="what">Quark Engine (invited) <a class="ref" href="https://grayhat.co/armory/quark-engine/">[video]</a></span></li>
+    <li><span>GrayHat 2020 Armory</span>
+      <span class="what">Quark Engine (invited) <a class="ref" href="https://www.youtube.com/watch?v=dSA7GSYvc0o&amp;feature=emb_title&amp;ab_channel=Grayhat">[video]</a></span></li>
+  </ul>
+
+  <h3 class="year">2019</h3>
+  <ul class="rows">
+    <li><span>PyCon Taiwan 2019</span>
+      <span class="what">Click Click Boom! Bombs Over Our Minds! <a class="ref" href="https://tw.pycon.org/2019/en-us/events/talk/864922598880837873/">[info]</a><a class="ref" href="https://www.youtube.com/watch?v=D_WHNa4VO0I&amp;ab_channel=PyConTaiwan">[video]</a></span></li>
+    <li><span>PyCon Malaysia 2019</span>
+      <span class="what">Click Click Boom! Bombs Over Our Minds! <a class="ref" href="https://www.youtube.com/watch?v=hDtBRnfe85A&amp;ab_channel=KunYuChen">[video]</a></span></li>
+    <li><span>PyCon Korea 2019</span>
+      <span class="what">Click Click Boom! Bombs Over Our Minds! <a class="ref" href="https://www.youtube.com/watch?v=-S4JVQt6GX4&amp;ab_channel=PyConKorea">[video]</a></span></li>
+  </ul>
+
+  <h2>Community</h2>
+
+  <ul class="rows">
+    <li><span>PyCon Taiwan</span>
+      <span class="what">Volunteer &amp; Review Board member (since 2020); Program Committee</span></li>
+    <li><span>PyCon APAC 2022</span>
+      <span class="what">Program Chair</span></li>
+  </ul>
+
+  <h2>Skills</h2>
+
+  <dl class="pairs">
+    <dt>Core</dt>
+    <dd>Reverse Engineering · Malware Analysis · YARA · Detection Engineering · Config Extraction</dd>
+
+    <dt>Platforms</dt>
+    <dd>Android/APK Static Analysis(Major) · ELF/PE Analysis · Windows / Linux</dd>
+
+    <dt>Frameworks</dt>
+    <dd>MITRE ATT&amp;CK (Mobile) · Threat Intelligence</dd>
+
+    <dt>Programming</dt>
+    <dd>Python · Go</dd>
+
+    <dt>Leadership</dt>
+    <dd>Open Source Maintenance · Mentoring (GSoC) · PyCon TW Conference Program Chair</dd>
+  </dl>
+
+  <footer>
+    <span><a href="mailto:junwei.song.info@gmail.com">junwei.song.info@gmail.com</a></span>
+    <span>&copy; JunWei Song</span>
+  </footer>
+
+</main>
+</body>
+</html>

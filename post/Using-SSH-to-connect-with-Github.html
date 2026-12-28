@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Using SSH to connect with Github — JunWei Song</title>
+<meta name="author" content="JunWei Song">
+<meta name="description" content="Using SSH to connect with Github 
+ Creat your own dir for ssh 
+  mkdir ~/.ssh
+
+chmod 700 ~/.ssh  
+ Generate your Key 
+  cd ~/.ssh
+
+ssh-keygen -t rsa -b 4096 -C &quot;your@gmail.com&quot;
+
+#">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Using SSH to connect with Github">
+<meta property="og:description" content="Using SSH to connect with Github 
+ Creat your own dir for ssh 
+  mkdir ~/.ssh
+
+chmod 700 ~/.ssh  
+ Generate your Key 
+  cd ~/.ssh
+
+ssh-keygen -t rsa -b 4096 -C &quot;your@gmail.com&quot;
+
+#">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231a5fb4'/><text x='50' y='68' font-size='50' font-weight='600' font-family='sans-serif' fill='white' text-anchor='middle'>JS</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="sidebar" aria-label="Posts">
+<a class="home" href="../index.html">&larr; JunWei Song</a>
+<a class="all" href="index.html">all posts</a>
+<ul>
+<li class="year">2023</li>
+<li><a href="Unicode-ASCII-and-why-UTF-8.html">Unicode, ASCII, and why UTF-8</a></li>
+<li><a href="Debug-Golang-with-VSCode.html">Debug Golang with VSCode</a></li>
+<li class="year">2022</li>
+<li><a href="Using-SSH-to-connect-with-Github.html" class="current" aria-current="page">Using SSH to connect with Github</a></li>
+<li><a href="Cheat-sheet-for-poetry.html">Cheat sheet for poetry</a></li>
+<li><a href="Mining-malware-analysis.html">Mining malware analysis</a></li>
+<li><a href="androguard-code-tracing.html">androguard code tracing</a></li>
+<li><a href="PyCharm-Debug.html">PyCharm Debug</a></li>
+<li><a href="Frida-tips.html">Frida tips</a></li>
+<li><a href="Github-Bot.html">Github Bot</a></li>
+<li class="year">2021</li>
+<li><a href="GIL.html">GIL, the magic lock inside the CPython</a></li>
+<li><a href="Android-APP-Bundle.html">Android APP Bundle</a></li>
+<li><a href="How-to-draft-a-new-release-on-PyPi-with-Github-Action.html">How to draft a new release on PyPi with Github Action</a></li>
+<li><a href="Roaming-Mantis-with-Quark-Engine.html">Android Malware Analysis - Roaming Mantis</a></li>
+<li><a href="CPython-zipfile-Code-Tracing.html">CVE-2019-9674 Zip bomb vulnerability in CPython Lib/zipfile.py</a></li>
+<li><a href="Debian-Packaging.html">Debian Packaging</a></li>
+<li class="year">2020</li>
+<li><a href="pipenv.html">Pipenv usage</a></li>
+</ul>
+  </nav>
+
+  <article>
+    <header>
+      <h1>Using SSH to connect with Github</h1>
+      <p class="meta">2022-06-05 · Dev Tools · #ssh #github #git</p>
+    </header>
+
+<h1 id="Using-SSH-to-connect-with-Github">Using SSH to connect with Github</h1>
+<h2 id="Creat-your-own-dir-for-ssh">Creat your own dir for ssh</h2>
+<pre><code class="language-bash">mkdir ~/.ssh
+
+chmod 700 ~/.ssh</code></pre>
+<h2 id="Generate-your-Key">Generate your Key</h2>
+<pre><code class="language-bash">cd ~/.ssh
+
+ssh-keygen -t rsa -b 4096 -C "your@gmail.com"
+
+# copy item from id_rsa.pub
+cat id_rsa.pub</code></pre>
+<h2 id="Set-up-your-Github">Set up your Github</h2>
+<p><img src="https://i.imgur.com/QSUS6qb.png" alt="" loading="lazy"><br>
+<img src="https://i.imgur.com/PpZMrWV.png" alt="" loading="lazy"><br>
+<img src="https://i.imgur.com/zHo92u9.png" alt="" loading="lazy"></p>
+<p>Paste your content of the id_rsa.pub to here<br>
+<img src="https://i.imgur.com/cFmIzKG.png" alt="" loading="lazy"></p>
+<h2 id="Test-it">Test it</h2>
+<pre><code class="language-bash">ssh -T git@github.com</code></pre>
+<pre><code class="language-bash">git@github.com:krnick/your_repo.git</code></pre>
+
+    <footer>
+      <span><a href="index.html">&larr; all posts</a></span>
+      <span>&copy; 2022 JunWei Song</span>
+    </footer>
+  </article>
+
+</div>
+</body>
+</html>

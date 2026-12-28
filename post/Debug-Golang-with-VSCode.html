@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Debug Golang with VSCode — JunWei Song</title>
+<meta name="author" content="JunWei Song">
+<meta name="description" content="Debug Golang with VSCode 
+ Example 
+ Create a simple go lang file with the below code: 
+  main.go  
+  package main
+
+import (
+	&quot;fmt&quot;
+	&quot;os&quot;
+	&quot;strings&quot;
+)
+
+func main() {
+	fmt.Println(">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Debug Golang with VSCode">
+<meta property="og:description" content="Debug Golang with VSCode 
+ Example 
+ Create a simple go lang file with the below code: 
+  main.go  
+  package main
+
+import (
+	&quot;fmt&quot;
+	&quot;os&quot;
+	&quot;strings&quot;
+)
+
+func main() {
+	fmt.Println(">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231a5fb4'/><text x='50' y='68' font-size='50' font-weight='600' font-family='sans-serif' fill='white' text-anchor='middle'>JS</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="sidebar" aria-label="Posts">
+<a class="home" href="../index.html">&larr; JunWei Song</a>
+<a class="all" href="index.html">all posts</a>
+<ul>
+<li class="year">2023</li>
+<li><a href="Unicode-ASCII-and-why-UTF-8.html">Unicode, ASCII, and why UTF-8</a></li>
+<li><a href="Debug-Golang-with-VSCode.html" class="current" aria-current="page">Debug Golang with VSCode</a></li>
+<li class="year">2022</li>
+<li><a href="Using-SSH-to-connect-with-Github.html">Using SSH to connect with Github</a></li>
+<li><a href="Cheat-sheet-for-poetry.html">Cheat sheet for poetry</a></li>
+<li><a href="Mining-malware-analysis.html">Mining malware analysis</a></li>
+<li><a href="androguard-code-tracing.html">androguard code tracing</a></li>
+<li><a href="PyCharm-Debug.html">PyCharm Debug</a></li>
+<li><a href="Frida-tips.html">Frida tips</a></li>
+<li><a href="Github-Bot.html">Github Bot</a></li>
+<li class="year">2021</li>
+<li><a href="GIL.html">GIL, the magic lock inside the CPython</a></li>
+<li><a href="Android-APP-Bundle.html">Android APP Bundle</a></li>
+<li><a href="How-to-draft-a-new-release-on-PyPi-with-Github-Action.html">How to draft a new release on PyPi with Github Action</a></li>
+<li><a href="Roaming-Mantis-with-Quark-Engine.html">Android Malware Analysis - Roaming Mantis</a></li>
+<li><a href="CPython-zipfile-Code-Tracing.html">CVE-2019-9674 Zip bomb vulnerability in CPython Lib/zipfile.py</a></li>
+<li><a href="Debian-Packaging.html">Debian Packaging</a></li>
+<li class="year">2020</li>
+<li><a href="pipenv.html">Pipenv usage</a></li>
+</ul>
+  </nav>
+
+  <article>
+    <header>
+      <h1>Debug Golang with VSCode</h1>
+      <p class="meta">2023-05-01 · Dev Tools · #golang #vscode #debugging</p>
+    </header>
+
+<h1 id="Debug-Golang-with-VSCode">Debug Golang with VSCode</h1>
+<h2 id="Example">Example</h2>
+<h3 id="Create-a-simple-go-lang-file-with-the-below-code">Create a simple go lang file with the below code:</h3>
+<ul><li>main.go</li></ul>
+<pre><code class="language-go">package main
+
+import (
+	"fmt"
+	"os"
+	"strings"
+)
+
+func main() {
+	fmt.Println("hello world")
+
+	name := os.Args[1:]
+
+	fmt.Println("hello " + strings.Join(name, ""))
+}</code></pre>
+<p><img src="https://i.imgur.com/bGNM5Od.png" alt="" loading="lazy"></p>
+<h3 id="Make-sure-the-go-mod-is-initialized">Make sure the go.mod is initialized</h3>
+<ul><li>go.mod</li></ul>
+<pre><code class="language-go">module test-debug
+
+go 1.19</code></pre>
+<p>it will print the args from the command-line args</p>
+<h3 id="Switch-to-the-Run-and-Debug">Switch to the <code>Run and Debug</code></h3>
+<p>And choose the <code>create a launch.json</code> file and fill in the config for debugging</p>
+<p><img src="https://i.imgur.com/RgJ5fZw.png" alt="" loading="lazy"></p>
+<p><img src="https://i.imgur.com/b17ir3J.png" alt="" loading="lazy"></p>
+<p><img src="https://i.imgur.com/LgB5Pfn.png" alt="" loading="lazy"></p>
+<p>The config example is below:</p>
+<pre><code class="language-plaintext">{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Launch Package",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${fileDirname}",
+            "args": ["nick","ben"]
+        }
+    ]
+}</code></pre>
+<p>the <strong>args</strong> are the arguments you want to put after the go program, for example:</p>
+<p><code>go run main.go nick ben</code></p>
+<p>then the “<strong>args</strong>“ is:</p>
+<p><code>"args": ["nick","ben"]</code></p>
+<h3 id="Now-you-can-start-your-debugging">Now you can start your debugging</h3>
+<p><img src="https://i.imgur.com/KSj1CPp.png" alt="" loading="lazy"></p>
+<p><img src="https://i.imgur.com/ru9VdPO.png" alt="" loading="lazy"></p>
+
+    <footer>
+      <span><a href="index.html">&larr; all posts</a></span>
+      <span>&copy; 2023 JunWei Song</span>
+    </footer>
+  </article>
+
+</div>
+</body>
+</html>

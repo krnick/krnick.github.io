@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Github Bot — JunWei Song</title>
+<meta name="author" content="JunWei Song">
+<meta name="description" content="Github Bot 
+ Register  Heroku  
+ Local setting 
+  pip install gidgethub  
+ get your Github Token 
+ In Unix / Mac OS: 
+  export GH_AUTH=your token  
+ Local test 
+  import asyncio
+i">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Github Bot">
+<meta property="og:description" content="Github Bot 
+ Register  Heroku  
+ Local setting 
+  pip install gidgethub  
+ get your Github Token 
+ In Unix / Mac OS: 
+  export GH_AUTH=your token  
+ Local test 
+  import asyncio
+i">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231a5fb4'/><text x='50' y='68' font-size='50' font-weight='600' font-family='sans-serif' fill='white' text-anchor='middle'>JS</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="sidebar" aria-label="Posts">
+<a class="home" href="../index.html">&larr; JunWei Song</a>
+<a class="all" href="index.html">all posts</a>
+<ul>
+<li class="year">2023</li>
+<li><a href="Unicode-ASCII-and-why-UTF-8.html">Unicode, ASCII, and why UTF-8</a></li>
+<li><a href="Debug-Golang-with-VSCode.html">Debug Golang with VSCode</a></li>
+<li class="year">2022</li>
+<li><a href="Using-SSH-to-connect-with-Github.html">Using SSH to connect with Github</a></li>
+<li><a href="Cheat-sheet-for-poetry.html">Cheat sheet for poetry</a></li>
+<li><a href="Mining-malware-analysis.html">Mining malware analysis</a></li>
+<li><a href="androguard-code-tracing.html">androguard code tracing</a></li>
+<li><a href="PyCharm-Debug.html">PyCharm Debug</a></li>
+<li><a href="Frida-tips.html">Frida tips</a></li>
+<li><a href="Github-Bot.html" class="current" aria-current="page">Github Bot</a></li>
+<li class="year">2021</li>
+<li><a href="GIL.html">GIL, the magic lock inside the CPython</a></li>
+<li><a href="Android-APP-Bundle.html">Android APP Bundle</a></li>
+<li><a href="How-to-draft-a-new-release-on-PyPi-with-Github-Action.html">How to draft a new release on PyPi with Github Action</a></li>
+<li><a href="Roaming-Mantis-with-Quark-Engine.html">Android Malware Analysis - Roaming Mantis</a></li>
+<li><a href="CPython-zipfile-Code-Tracing.html">CVE-2019-9674 Zip bomb vulnerability in CPython Lib/zipfile.py</a></li>
+<li><a href="Debian-Packaging.html">Debian Packaging</a></li>
+<li class="year">2020</li>
+<li><a href="pipenv.html">Pipenv usage</a></li>
+</ul>
+  </nav>
+
+  <article>
+    <header>
+      <h1>Github Bot</h1>
+      <p class="meta">2022-04-22 · Dev Tools · #github #automation #python</p>
+    </header>
+
+<h1 id="Github-Bot">Github Bot</h1>
+<p>Register <a href="https://signup.heroku.com/">Heroku</a></p>
+<h2 id="Local-setting">Local setting</h2>
+<pre><code class="language-plaintext">pip install gidgethub</code></pre>
+<p>get your Github Token</p>
+<p>In Unix / Mac OS:</p>
+<pre><code class="language-plaintext">export GH_AUTH=your token</code></pre>
+<h2 id="Local-test">Local test</h2>
+<pre><code class="language-python">import asyncio
+import os
+import aiohttp
+from gidgethub.aiohttp import GitHubAPI
+
+async def main():
+    
+   async with aiohttp.ClientSession() as session:
+       gh = GitHubAPI(session, "krnick", oauth_token=os.getenv("GH_AUTH"))
+       
+       # 開啟新的 issue
+       await gh.post('/repos/krnick/Github-Bot/issues',
+             data={
+                 'title': 'Hello Nick',
+                 'body': 'This is github bot from JunWei',
+             })
+             
+             
+        # 關閉 issue
+       await gh.patch('/repos/krnick/Github-Bot/issues/1',
+             data={'state': 'closed'},
+             )
+
+loop = asyncio.get_event_loop()
+loop.run_until_complete(main())</code></pre>
+<h2 id="deploy">deploy</h2>
+<p>create a new APP<br>
+<img src="https://i.imgur.com/gzBhd98.png" alt="" loading="lazy"><br>
+auth<br>
+<img src="https://i.imgur.com/JBnDaeP.png" alt="" loading="lazy"><br>
+connect Github<br>
+<img src="https://i.imgur.com/yGLo7zQ.png" alt="" loading="lazy"></p>
+<p><img src="https://i.imgur.com/Ni8AacE.png" alt="" loading="lazy"></p>
+<p><img src="https://i.imgur.com/P2iA4fc.jpg" alt="" loading="lazy"><br>
+<img src="https://i.imgur.com/KNm6cJ5.png" alt="" loading="lazy"></p>
+<hr>
+<p>Creat a new webhook at the repo you want to build</p>
+<p><img src="https://i.imgur.com/MpcbHjw.png" alt="" loading="lazy"><br>
+<img src="https://i.imgur.com/jhyt9Zj.png" alt="" loading="lazy"><br>
+<img src="https://i.imgur.com/FyljvND.png" alt="" loading="lazy"></p>
+<p>Set your key at Heroku</p>
+<p>GH_AUTH</p>
+<p>GH_SECRET</p>
+<h2 id="typo-check-repos-example">typo check repos example</h2>
+<p><img src="https://i.imgur.com/1LdIE7z.png" alt="" loading="lazy"><br>
+<img src="https://i.imgur.com/zUQiEZn.png" alt="" loading="lazy"><br>
+<img src="https://i.imgur.com/7G8Zg58.png" alt="" loading="lazy"><br>
+<img src="https://i.imgur.com/wMZShV5.png" alt="" loading="lazy"><br>
+<img src="https://i.imgur.com/PtDjJze.png" alt="" loading="lazy"><br>
+<img src="https://i.imgur.com/DPPEXv2.png" alt="" loading="lazy"><br>
+<img src="https://i.imgur.com/AgmG33A.png" alt="" loading="lazy"></p>
+<h2 id="Ref">Ref</h2>
+<p><a href="https://github-bot-tutorial.readthedocs.io/en/latest/index.html">https://github-bot-tutorial.readthedocs.io/en/latest/index.html</a></p>
+
+    <footer>
+      <span><a href="index.html">&larr; all posts</a></span>
+      <span>&copy; 2022 JunWei Song</span>
+    </footer>
+  </article>
+
+</div>
+</body>
+</html>

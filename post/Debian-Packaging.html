@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Debian Packaging — JunWei Song</title>
+<meta name="author" content="JunWei Song">
+<meta name="description" content="Debian Packaging 
+ A while ago, I would like to package Quark to Debian package since we want to make Quark be part of Kali Linux. You can have a look at the link below. 
+  Kali L">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Debian Packaging">
+<meta property="og:description" content="Debian Packaging 
+ A while ago, I would like to package Quark to Debian package since we want to make Quark be part of Kali Linux. You can have a look at the link below. 
+  Kali L">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231a5fb4'/><text x='50' y='68' font-size='50' font-weight='600' font-family='sans-serif' fill='white' text-anchor='middle'>JS</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="sidebar" aria-label="Posts">
+<a class="home" href="../index.html">&larr; JunWei Song</a>
+<a class="all" href="index.html">all posts</a>
+<ul>
+<li class="year">2023</li>
+<li><a href="Unicode-ASCII-and-why-UTF-8.html">Unicode, ASCII, and why UTF-8</a></li>
+<li><a href="Debug-Golang-with-VSCode.html">Debug Golang with VSCode</a></li>
+<li class="year">2022</li>
+<li><a href="Using-SSH-to-connect-with-Github.html">Using SSH to connect with Github</a></li>
+<li><a href="Cheat-sheet-for-poetry.html">Cheat sheet for poetry</a></li>
+<li><a href="Mining-malware-analysis.html">Mining malware analysis</a></li>
+<li><a href="androguard-code-tracing.html">androguard code tracing</a></li>
+<li><a href="PyCharm-Debug.html">PyCharm Debug</a></li>
+<li><a href="Frida-tips.html">Frida tips</a></li>
+<li><a href="Github-Bot.html">Github Bot</a></li>
+<li class="year">2021</li>
+<li><a href="GIL.html">GIL, the magic lock inside the CPython</a></li>
+<li><a href="Android-APP-Bundle.html">Android APP Bundle</a></li>
+<li><a href="How-to-draft-a-new-release-on-PyPi-with-Github-Action.html">How to draft a new release on PyPi with Github Action</a></li>
+<li><a href="Roaming-Mantis-with-Quark-Engine.html">Android Malware Analysis - Roaming Mantis</a></li>
+<li><a href="CPython-zipfile-Code-Tracing.html">CVE-2019-9674 Zip bomb vulnerability in CPython Lib/zipfile.py</a></li>
+<li><a href="Debian-Packaging.html" class="current" aria-current="page">Debian Packaging</a></li>
+<li class="year">2020</li>
+<li><a href="pipenv.html">Pipenv usage</a></li>
+</ul>
+  </nav>
+
+  <article>
+    <header>
+      <h1>Debian Packaging</h1>
+      <p class="meta">2021-05-03 · Dev Tools · #debian #kali-linux #packaging</p>
+    </header>
+
+<h1 id="Debian-Packaging">Debian Packaging</h1>
+<p>A while ago, I would like to package Quark to Debian package since we want to make Quark be part of Kali Linux. You can have a look at the link below.</p>
+<p><a href="https://bugs.kali.org/view.php?id=7121">Kali Linux issue 0007121</a></p>
+<h2 id="Kali-Linux-Release">Kali Linux Release</h2>
+<h3 id="1-Prepare-your-Kali-Linux-virtual-machine-to-build-the-Debian-package">1. Prepare your Kali Linux virtual machine to build the Debian package.</h3>
+<ul><li><a href="https://www.virtualbox.org/wiki/Downloads">Virtualbox</a></li><li><a href="https://www.kali.org/get-kali/#kali-virtual-machines">Kail Linux image for virtualbox</a></li></ul>
+<h4 id="Update-your-kali-Linux-package-source">Update your kali Linux package source</h4>
+<pre><code class="language-bash">echo "deb http://http.kali.org/kali kali-rolling main non-free contrib" | sudo tee /etc/apt/sources.list
+
+sudo apt-get update</code></pre>
+<p>After setting up your virtual machine, you have to install the required packages based on the official documentation on this <a href="https://www.kali.org/docs/development/setting-up-packaging-system/">website</a>.</p>
+<h4 id="Install-the-required-dependencies">Install the required dependencies</h4>
+<pre><code class="language-bash">sudo apt install -y packaging-dev apt-file gitk mr
+
+sudo apt-get install -y devscripts debhelper dh-make git-buildpackage sbuild dh-python python3-all</code></pre>
+<h4 id="Set-up-sbuild-and-log-in-again-after-completion">Set up sbuild and log in again after completion</h4>
+<pre><code class="language-plaintext">sudo mkdir -p /srv/chroots/
+
+cd /srv/chroots/
+
+sudo sbuild-createchroot --keyring=/usr/share/keyrings/kali-archive-keyring.gpg --arch=amd64 --components=main,contrib,non-free --include=kali-archive-keyring kali-dev kali-dev-amd64-sbuild http://http.kali.org/kali
+
+echo "source-root-groups=root,sbuild" | sudo tee -a /etc/schroot/chroot.d/kali-dev-amd64-sbuild*
+
+sudo sbuild-adduser $USER</code></pre>
+<h3 id="2-Creating-the-Debian-files">2. Creating the Debian files</h3>
+<p>The Debian package needs that the following four files are required in the debian directory.</p>
+<ul><li>control</li><li>copyright</li><li>changelog</li><li>rules</li></ul>
+<p><a href="https://www.debian.org/doc/manuals/maint-guide/dreq.en.html">Here</a> is the official documentation on how to write all four files.</p>
+<h3 id="3-Importing-the-Quark-project">3. Importing the Quark project</h3>
+<p>Please replace the version number you would like to update.</p>
+<pre><code class="language-bash">mkdir -p ~/kali/packages/quark-engine ~/kali/upstream/
+
+wget https://github.com/quark-engine/quark-engine/archive/refs/tags/v21.4.3.tar.gz  -O ~/kali/upstream/quark-engine_21.4.3.orig.tar.gz
+
+cd /home/kali/kali/packages/quark-engine
+
+git init
+
+gbp import-orig ~/kali/upstream/quark-engine_21.4.3.orig.tar.gz</code></pre>
+<h3 id="4-Build-Package">4. Build Package</h3>
+<pre><code class="language-bash">gbp buildpackage --git-builder=sbuild</code></pre>
+<p>Then you will have the Quark <code>.deb</code> file if everything goes well.</p>
+<h3 id="5-Request-package-upgrade">5. Request package upgrade</h3>
+<ol><li>Register <a href="https://bugs.kali.org/my_view_page.php">Kali Linux Bug Tracker</a></li><li>Report an issue</li></ol>
+<p>Report an issue by clicking the “Report Issue”</p>
+<p><img src="https://i.imgur.com/R7fGbSY.png" alt="" loading="lazy"></p>
+<ol><li>Fill out the form</li></ol>
+<p>Please choose the “Tool upgrade request” option in <code>category</code> and “kali-dev” option in <code>product version</code> and keep anything else default value.</p>
+<p><img src="https://i.imgur.com/Wclavqq.png" alt="" loading="lazy"></p>
+<p>The next step is filling out the summary and the description.</p>
+<ol><li>Attach the .deb file</li></ol>
+<p>Upload the <code>.deb</code> file you just created earlier.</p>
+<p><img src="https://i.imgur.com/5Mbu3hf.png" alt="" loading="lazy"></p>
+<ol><li>Submit the issue</li></ol>
+<p>When everything is all set, you can click “Submit issue”.</p>
+<p>Reference<br>
+<a href="https://www.kali.org/docs/development/public-packaging/">https://www.kali.org/docs/development/public-packaging/</a><br>
+<a href="https://www.kali.org/docs/development/intro-to-packaging-example/">https://www.kali.org/docs/development/intro-to-packaging-example/</a><br>
+<a href="https://www.kali.org/docs/development/setting-up-packaging-system/">https://www.kali.org/docs/development/setting-up-packaging-system/</a><br>
+<a href="https://www.kali.org/docs/development/advanced-packaging-example/">https://www.kali.org/docs/development/advanced-packaging-example/</a></p>
+
+    <footer>
+      <span><a href="index.html">&larr; all posts</a></span>
+      <span>&copy; 2021 JunWei Song</span>
+    </footer>
+  </article>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+/* Home and About pages, in English and in zh/ (Chinese).
+   Edit here, not in assets/. Palette and typography come from style.css. */
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 5rem;
+}
+
+/* ---- header ---------------------------------------------------------- */
+
+h1 {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.65rem, 5.5vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--bright);
+  line-height: 1.25;
+}
+
+h1 .zh { color: var(--mute); font-weight: 400; font-size: 0.62em; }
+
+.role { margin: 0.5rem 0 0; color: var(--mute); font-size: 0.92rem; }
+.role b { color: var(--fg); font-weight: 600; }
+
+.top { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-bottom: 3rem; font-weight: 600; }
+.top a[aria-current] { color: var(--bright); }
+.top .lang { margin-left: auto; font-weight: 400; }
+
+.intro { margin-top: 1.5rem; }
+
+/* ---- sections -------------------------------------------------------- */
+
+h2 {
+  margin: 3rem 0 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--bright);
+}
+
+p { margin: 0 0 1rem; }
+p:last-child { margin-bottom: 0; }
+
+/* ---- role entry ------------------------------------------------------ */
+
+.job {
+  display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin-top: 1.75rem;                 /* separates consecutive roles */
+}
+.job .what { color: var(--bright); font-weight: 600; }
+.job .when { color: var(--dim); font-size: 0.82rem; white-space: nowrap; }
+.where { margin: 0.2rem 0 0; color: var(--mute); font-size: 0.92rem; }
+
+ul.bullets { margin: 0.6rem 0 0; padding: 0; list-style: none; }
+
+ul.bullets li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin: 0.25rem 0;
+  color: var(--mute);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+ul.bullets li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--dim);
+}
+
+/* ---- item lists (open source, research, talks) ----------------------- */
+
+ul.items { margin: 0; padding: 0; list-style: none; }
+
+ul.items > li {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+ul.items > li:last-child { border-bottom: 0; }
+
+ul.items .name { font-weight: 600; }
+
+ul.items .tag {
+  margin-left: 0.4rem;
+  color: var(--dim);
+  font-size: 0.85rem;
+}
+
+ul.items .desc {
+  margin: 0.3rem 0 0;
+  color: var(--mute);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.desc.subhead { margin-top: 1.25rem; }
+
+/* Chinese title sitting under its English counterpart. */
+.desc.zh { margin-top: 0.2rem; color: var(--fg); }
+
+ul.items .refs { margin-top: 0.3rem; font-size: 0.84rem; }
+ul.items .refs a { margin-right: 0.6rem; }
+
+/* ---- two-column rows (talks, books, community) ----------------------- */
+
+ul.rows { margin: 0; padding: 0; list-style: none; }
+
+ul.rows > li {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  gap: 0.15rem 1rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+ul.rows > li:last-child { border-bottom: 0; }
+ul.rows .what { color: var(--mute); font-size: 0.92rem; }
+ul.rows .when { color: var(--dim); font-size: 0.8rem; }
+
+@media (max-width: 40rem) {
+  ul.rows > li { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- skills grid ----------------------------------------------------- */
+
+dl.pairs { margin: 0; display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.55rem 1rem; }
+dl.pairs dt { color: var(--dim); font-size: 0.82rem; padding-top: 0.1rem; }
+dl.pairs dd { margin: 0; color: var(--mute); font-size: 0.92rem; }
+
+@media (max-width: 34rem) {
+  dl.pairs { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  dl.pairs dd { margin-bottom: 0.6rem; }
+}
+
+/* ---- year sub-headings + reference links ------------------------------ */
+
+h3.year {
+  margin: 1.6rem 0 0.5rem;
+  color: var(--dim);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+a.ref {
+  margin-left: 0.35rem;
+  white-space: nowrap;
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>How to draft a new release on PyPi with Github Action — JunWei Song</title>
+<meta name="author" content="JunWei Song">
+<meta name="description" content="How to draft a new release on PyPi with Github Action 
+ After updating the version from everywhere in the codebase such as   __init__.py  ,   docs   and   debian package  , you ca">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to draft a new release on PyPi with Github Action">
+<meta property="og:description" content="How to draft a new release on PyPi with Github Action 
+ After updating the version from everywhere in the codebase such as   __init__.py  ,   docs   and   debian package  , you ca">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%231a5fb4'/><text x='50' y='68' font-size='50' font-weight='600' font-family='sans-serif' fill='white' text-anchor='middle'>JS</text></svg>">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="sidebar" aria-label="Posts">
+<a class="home" href="../index.html">&larr; JunWei Song</a>
+<a class="all" href="index.html">all posts</a>
+<ul>
+<li class="year">2023</li>
+<li><a href="Unicode-ASCII-and-why-UTF-8.html">Unicode, ASCII, and why UTF-8</a></li>
+<li><a href="Debug-Golang-with-VSCode.html">Debug Golang with VSCode</a></li>
+<li class="year">2022</li>
+<li><a href="Using-SSH-to-connect-with-Github.html">Using SSH to connect with Github</a></li>
+<li><a href="Cheat-sheet-for-poetry.html">Cheat sheet for poetry</a></li>
+<li><a href="Mining-malware-analysis.html">Mining malware analysis</a></li>
+<li><a href="androguard-code-tracing.html">androguard code tracing</a></li>
+<li><a href="PyCharm-Debug.html">PyCharm Debug</a></li>
+<li><a href="Frida-tips.html">Frida tips</a></li>
+<li><a href="Github-Bot.html">Github Bot</a></li>
+<li class="year">2021</li>
+<li><a href="GIL.html">GIL, the magic lock inside the CPython</a></li>
+<li><a href="Android-APP-Bundle.html">Android APP Bundle</a></li>
+<li><a href="How-to-draft-a-new-release-on-PyPi-with-Github-Action.html" class="current" aria-current="page">How to draft a new release on PyPi with Github Action</a></li>
+<li><a href="Roaming-Mantis-with-Quark-Engine.html">Android Malware Analysis - Roaming Mantis</a></li>
+<li><a href="CPython-zipfile-Code-Tracing.html">CVE-2019-9674 Zip bomb vulnerability in CPython Lib/zipfile.py</a></li>
+<li><a href="Debian-Packaging.html">Debian Packaging</a></li>
+<li class="year">2020</li>
+<li><a href="pipenv.html">Pipenv usage</a></li>
+</ul>
+  </nav>
+
+  <article>
+    <header>
+      <h1>How to draft a new release on PyPi with Github Action</h1>
+      <p class="meta">2021-10-07 · Python · #pypi #github-actions #packaging</p>
+    </header>
+
+<h1 id="How-to-draft-a-new-release-on-PyPi-with-Github-Action">How to draft a new release on PyPi with Github Action</h1>
+<p>After updating the version from everywhere in the codebase such as <a href="https://github.com/quark-engine/quark-engine/blob/master/quark/__init__.py"><code>__init__.py</code></a>, <a href="https://github.com/quark-engine/quark-engine/blob/245c77c1e1dc9599bae1be0a76a13ebe86c58549/docs/source/conf.py#L25"><code>docs</code></a> and <a href="https://github.com/quark-engine/quark-engine/blob/245c77c1e1dc9599bae1be0a76a13ebe86c58549/debian/control#L20"><code>debian package</code></a>, you can click “Releases” for drafting a new version release.</p>
+<p><img src="https://i.imgur.com/c7JO72j.png" alt="" loading="lazy"></p>
+<p>After that, you can click the “Draft a new release”.</p>
+<p><img src="https://i.imgur.com/bnApXxl.png" alt="" loading="lazy"></p>
+<p>The next step is to fill out the version number you want to release, and the changelog from the last release to now.</p>
+<p><img src="https://i.imgur.com/CzMaMTw.png" alt="" loading="lazy"></p>
+<p>After completing the information for this version, you can click “Publish release” to publish this version.</p>
+<p><img src="https://i.imgur.com/B3DXFpW.png" alt="" loading="lazy"></p>
+<p>Once this version is released, <a href="https://github.com/quark-engine/quark-engine/actions/workflows/pythonpublish.yml">Github Action</a> will initiate a process to publish it on PyPi automatically.</p>
+<p><img src="https://i.imgur.com/mbMR7Uo.png" alt="" loading="lazy"></p>
+<p>:::info<br>
+Please note that there is a limitation that you cannot upload twice with the same release version number.</p>
+
+    <footer>
+      <span><a href="index.html">&larr; all posts</a></span>
+      <span>&copy; 2021 JunWei Song</span>
+    </footer>
+  </article>
+
+</div>
+</body>
+</html>
